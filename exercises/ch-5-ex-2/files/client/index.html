@@ -37,9 +37,9 @@
     <div class="container">
 
       <div class="jumbotron">
-		  <p>Access token value: <span class="label label-danger"><%- access_token ? access_token : 'NONE' %></span></p>
-		  <p>Scope value: <span class="label label-danger"><%- scope ? scope : 'NONE' %></span></p>
-		  <p>Refresh token value: <span class="label label-danger"><%- refresh_token ? refresh_token : 'NONE' %></span></p>
+		  <p>Access token value: <span class="label label-danger">{% let access_token_value = access_token.as_deref().unwrap_or("") %}{% if access_token_value.is_empty() %}NONE{% else %}{{ access_token_value }}{% endif %}</span></p>
+		  <p>Scope value: <span class="label label-danger">{% let scope_value = scope.as_deref().unwrap_or("") %}{% if scope_value.is_empty() %}NONE{% else %}{{ scope_value }}{% endif %}</span></p>
+		  <p>Refresh token value: <span class="label label-danger">{% let refresh_token_value = refresh_token.as_deref().unwrap_or("") %}{% if refresh_token_value.is_empty() %}NONE{% else %}{{ refresh_token_value }}{% endif %}</span></p>
 		  <a class="btn btn-default" href="/authorize">Get OAuth Token</a> 
 		  <a class="btn btn-default" href="/refresh">Refresh Access Token</a> 
 		  <a class="btn btn-default" href="/fetch_resource">Get Protected Resource</a> 

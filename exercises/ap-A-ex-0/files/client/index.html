@@ -40,9 +40,9 @@
 		  
 		  <div class="alert alert-info" role="alert">This is the shell for the <strong>OAuth Client</strong>. This provides no actual functionality.</div>
 		  
-		  <p>Access token value: <span class="label label-danger"><%- access_token ? access_token : 'NONE' %></span></p>
-		  <p>Scope value: <span class="label label-danger"><%- scope ? scope : 'NONE' %></span></p>
-		  <p>Refresh token value: <span class="label label-danger"><%- refresh_token ? refresh_token : 'NONE' %></span></p>
+		  <p>Access token value: <span class="label label-danger">{% let access_token_value = access_token.as_deref().unwrap_or("") %}{% if access_token_value.is_empty() %}NONE{% else %}{{ access_token_value }}{% endif %}</span></p>
+		  <p>Scope value: <span class="label label-danger">{% let scope_value = scope.as_deref().unwrap_or("") %}{% if scope_value.is_empty() %}NONE{% else %}{{ scope_value }}{% endif %}</span></p>
+		  <p>Refresh token value: <span class="label label-danger">{% let refresh_token_value = refresh_token.as_deref().unwrap_or("") %}{% if refresh_token_value.is_empty() %}NONE{% else %}{{ refresh_token_value }}{% endif %}</span></p>
 		  <button class="btn btn-default" href="/authorize" disabled>Get OAuth Token</button> 
 		  <button class="btn btn-default" href="/fetch_resource" disabled>Get Protected Resource</button> 
       </div>

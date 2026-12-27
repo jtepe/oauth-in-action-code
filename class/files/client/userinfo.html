@@ -37,19 +37,19 @@
     <div class="container">
 
       <div class="jumbotron">
-		  <p>Logged in user subject <span class="label label-default"><%- id_token ? id_token.sub : 'NONE' %></span> from issuer <span class="label label-default"><%- id_token ? id_token.iss : 'NONE' %></span>.
+		  <p>Logged in user subject <span class="label label-default">{% if let Some(token) = id_token %}{{ token.sub }}{% else %}NONE{% endif %}</span> from issuer <span class="label label-default">{% if let Some(token) = id_token %}{{ token.iss }}{% else %}NONE{% endif %}</span>.
 		  <p>User information:
-			  <% if (userInfo) { %>
+			  {% if let Some(user_info) = userInfo %}
 				  <ul>
-					  <% _.each(userInfo, function(value, key, list) { %>
+					  {% for (key, value) in user_info %}
 					  
-					  	<li><b><%- key %></b>: <%- value %></li>
+					  	<li><b>{{ key }}</b>: {{ value }}</li>
 					  
-					  <% }); %>
+					  {% endfor %}
 				  </ul>
-		      <% } else { %>
+		      {% else %}
 					  
-			  <% } %>
+			  {% endif %}
 		  </p>
 		  <p>
 		  	<a class="btn btn-default" href="/userinfo">Get User Info</a> 

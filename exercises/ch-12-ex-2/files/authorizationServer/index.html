@@ -38,18 +38,18 @@
 
       <div class="jumbotron">
 		  <h2>Client information:</h2>
-		  <% _.each(clients, function(client) { %>
+		  {% for client in clients %}
 		  <ul>
-			  <% _.each(client, function(value, key) { %>
-			  	<li><b><%- key %></b>: <code><%- JSON.stringify(value) %></code>
-			  <% }); %>
+			  {% for (key, value) in client %}
+			  	<li><b>{{ key }}</b>: <code>{{ value | json }}</code>
+			  {% endfor %}
 		   </ul>
 		   <hr />
-		   <% }); %>
+		   {% endfor %}
 		   <h2>Server information:</h2>
 		  <ul>
-			  <li><b>authorization_endpoint:</b> <code><%- authServer.authorizationEndpoint %></code></li>
-			  <li><b>token_endpoint:</b> <code><%- authServer.tokenEndpoint %></code></li>
+			  <li><b>authorization_endpoint:</b> <code>{{ authServer.authorizationEndpoint }}</code></li>
+			  <li><b>token_endpoint:</b> <code>{{ authServer.tokenEndpoint }}</code></li>
 		   </ul>
       </div>
 

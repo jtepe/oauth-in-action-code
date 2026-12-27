@@ -40,25 +40,25 @@
 		  
 		  <h2>Favorites API</h2>
 		  
-		  <p>Resource owner's name: <%- data.user %>
+		  <p>Resource owner's name: {{ data.user }}
 		
 		  <p>Movies:</p>
 		  <ul>
-			  <% _.each(data.favorites.movies, function(v) { %>
-				  <li><%- v %>
-			  <% }); %>
+			  {% for v in data.favorites.movies %}
+				  <li>{{ v }}
+			  {% endfor %}
 		  </ul>
 		  <p>Foods:</p>
 		  <ul>
-			  <% _.each(data.favorites.foods, function(v) { %>
-				  <li><%- v %>
-			  <% }); %>
+			  {% for v in data.favorites.foods %}
+				  <li>{{ v }}
+			  {% endfor %}
 		  </ul>
 		  <p>Music:</p>
 		  <ul>
-			  <% _.each(data.favorites.music, function(v) { %>
-				  <li><%- v %>
-			  <% }); %>
+			  {% for v in data.favorites.music %}
+				  <li>{{ v }}
+			  {% endfor %}
 		  </ul>
 		  
 		  <a href="/favorites" class="btn btn-default">Get Favorites</a>
